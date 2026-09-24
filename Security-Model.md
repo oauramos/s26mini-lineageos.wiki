@@ -43,9 +43,10 @@ Consequences: if the phone is lost or stolen, assume everything on it is readabl
    Add `command="..."` if the phone only needs one task. Use a low-privilege user where possible.
 3. **Never use agent forwarding** (`ssh -A`) from this phone.
 4. **Network isolation.** Put it on a separate VLAN/guest network, or reach servers through a mesh VPN (e.g. Tailscale/WireGuard) with ACLs that allow only port 22 to the specific hosts.
-5. **Turn USB debugging off** when you're not flashing or debugging.
-6. **Revocable by design.** If the phone goes missing, delete its key from every `authorized_keys` and its node from the VPN. Keep that list somewhere you can reach quickly.
-7. **Screen lock** with a PIN, knowing it doesn't stop a BROM-level attacker.
+5. **Primitive FTPd** (Termux edition): run it only while transferring, prefer **SFTP with key auth** over plain FTP, and don't leave it running on untrusted networks.
+6. **Turn USB debugging off** when you're not flashing or debugging.
+7. **Revocable by design.** If the phone goes missing, delete its key from every `authorized_keys` and its node from the VPN. Keep that list somewhere you can reach quickly.
+8. **Screen lock** with a PIN, knowing it doesn't stop a BROM-level attacker.
 
 ## Supply-chain notes for this repo
 

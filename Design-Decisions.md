@@ -86,6 +86,7 @@ Any byte difference aborts the install. Pinned versions age, but F-Droid (instal
 | Terminal / SSH | **Termux** (F-Droid build) | the Play Store build is stale and no longer receives package updates |
 | Moving files to/from computers | **LocalSend** | works offline on the LAN, cross-platform, no account |
 | SFTP with a GUI | **Material Files** | modern, maintained, built-in SFTP/SMB/FTP/WebDAV client, also the file manager. Termux covers `sftp`/`scp` on the command line |
+| Reaching the phone's files from a computer | **Primitive FTPd** | FTP/SFTP server with key auth, starts on demand, small (~11 MB) |
 | Browser | **Firefox (Fennec F-Droid)** | Firefox built from Mozilla's source by F-Droid, no telemetry. Replaces LineageOS's Jelly, which is disabled |
 
 ## 13. The Bluetooth fix goes through TrebleApp

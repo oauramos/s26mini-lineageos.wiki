@@ -8,7 +8,7 @@ After the first boot you pick one of two editions. Both need `scripts/post-insta
 | Commands | `post-install.sh` + `install-apps.sh` | `post-install.sh` + `profile-termux.sh` |
 | LineageOS apps | all | essentials only (others **disabled**, reversible) |
 | Optimisations | none | animations 0.5×, 160 dpi, setup wizard off, `bg-dexopt` |
-| App bundle | ✅ | ✅ + Firefox (default browser) |
+| App bundle | ✅ | ✅ + Firefox (default browser) + Primitive FTPd |
 | Free RAM (tested) | ~1.3 GB¹ | **~1.9 GB** after boot |
 
 ¹ Measured before optimising, with a few apps open (browser, F-Droid, settings), not on a clean boot. A clean-boot figure for the Full edition would be somewhat higher.
@@ -24,11 +24,12 @@ Installed by `scripts/install-apps.sh` from the official F-Droid repository (`ht
 | [LocalSend](https://localsend.org) | `org.localsend.localsend_app` | 1.18.2 (643) | arm64-v8a | `82ec3568fba2aa5295b9aae8b76f701d7a4703d86b9f8bad749472038fbaeab3` |
 | [Material Files](https://github.com/zhanghai/MaterialFiles) | `me.zhanghai.android.files` | 1.7.5 (40) | universal | `2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a` |
 
-**Termux edition only** (`install-apps.sh --with-browser`):
+**Termux edition only** (`install-apps.sh --termux-extras`):
 
 | App | Package | Version (versionCode) | ABI | SHA-256 |
 |---|---|---|---|---|
 | [Firefox (Fennec F-Droid)](https://f-droid.org/packages/org.mozilla.fennec_fdroid/) | `org.mozilla.fennec_fdroid` | 156.0.0 (1560020) | arm64-v8a | `27f2951376ca1085e0933066c902fdfe4d260916d381e233475c5fd6964f5745` |
+| [Primitive FTPd](https://f-droid.org/packages/org.primftpd/) | `org.primftpd` | 8.2 (71) | universal | `d36566e774e2d0446dcbb41438d22e62d198688aac2711ba7afaa6ea2fdd577d` |
 
 What each one is for:
 
@@ -36,6 +37,7 @@ What each one is for:
 - **Termux**: Linux terminal. `pkg install openssh` gives you `ssh`, `sftp`, `scp`. Use the F-Droid build: the Play Store build is abandoned.
 - **LocalSend**: send files between phones and computers on the same network, no internet or account. Apps exist for Windows, macOS, Linux, iOS and Android.
 - **Material Files**: file manager with built-in **SFTP**, SMB, FTP and WebDAV clients, for browsing a server's files with a GUI.
+- **Primitive FTPd**: FTP and **SFTP server** on the phone, so a computer can browse and copy the phone's files (FileZilla, `sftp`, file managers). Material Files is the opposite direction. For SFTP it supports key-based login. Start the server only when you need it, and prefer SFTP over plain FTP.
 - **Firefox (Fennec F-Droid)**: Firefox built from Mozilla's source by F-Droid, without telemetry. Third-party builds can't use the "Firefox" trademark. It's set as the **default browser**. It's the heaviest app here (~130 MB, a lot of RAM with many tabs).
 
 ## Termux edition: what's kept
