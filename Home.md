@@ -4,7 +4,7 @@ A cheap **"Samsung S26 ULTRA Mini"** is sold all over Brazil. It isn't a Samsung
 
 This project replaces the whole system with **LineageOS 21** (Android 14, current security patches) and documents everything found along the way.
 
-> **Repository:** <https://github.com/oauramos/s26mini-lineageos> · **Latest release:** [v1.0.0](https://github.com/oauramos/s26mini-lineageos/releases/tag/v1.0.0)
+> **Repository:** <https://github.com/oauramos/s26mini-lineageos> · **Latest release:** [releases/latest](https://github.com/oauramos/s26mini-lineageos/releases/latest)
 
 ## Start here
 

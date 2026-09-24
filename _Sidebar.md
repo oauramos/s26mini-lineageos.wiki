@@ -18,4 +18,4 @@
 - [[How This Was Done]]
 
 ---
-[Repository](https://github.com/oauramos/s26mini-lineageos) · [v1.0.0](https://github.com/oauramos/s26mini-lineageos/releases/tag/v1.0.0)
+[Repository](https://github.com/oauramos/s26mini-lineageos) · [Latest release](https://github.com/oauramos/s26mini-lineageos/releases/latest)
