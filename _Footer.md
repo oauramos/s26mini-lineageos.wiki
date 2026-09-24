@@ -1,0 +1,1 @@
+⚠️ Flashing erases the phone and unlocks the bootloader. Tested only on board `d39g_4m_bml_s26ultra_mini_pt`. This project doesn't provide or support IMEI changes, a crime in Brazil. · [Report an issue](https://github.com/oauramos/s26mini-lineageos/issues) (never post your IMEI, serial or `nvram`/`nvdata` dumps)
