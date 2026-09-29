@@ -8,7 +8,7 @@ The recommended image has no Google services. If you need apps from the Play Sto
 
 | | **Aurora Store** | **Google image (`bgN`)** |
 |---|---|---|
-| How | installer option, or `--aurora` on `install-apps.sh` / `profile-termux.sh` | installer option, or flash `...-arm64_bgN-signed.img` instead of `bvN` (wipes the phone) |
+| How | installer option, or `--aurora` on `install-apps.sh` / `profile-termux.sh` | installer option, or flash `...-arm64_bgN-vndklite-signed.img` instead of `bvN-vndklite` (wipes the phone) |
 | What you get | anonymous Play Store client from F-Droid, APK pinned by SHA-256 | the real Play Store and Play Services |
 | Google account | not needed | needed |
 | Apps that rely on Play Services (push notifications, Google sign-in, Maps) | limited | work |

@@ -70,23 +70,23 @@ Check: `adb devices` lists the phone as `device`.
 
 ## 2. Download the GSI
 
-**Recommended:** LineageOS 21 td by AndyYan, file **`lineage-21.0-<date>-UNOFFICIAL-arm64_bvN.img.gz`**:
+**Recommended:** LineageOS 21 td by AndyYan, file **`lineage-21.0-<date>-UNOFFICIAL-arm64_bvN-vndklite.img.gz`** (with Google Play: `...-arm64_bgN-vndklite-signed.img.gz`):
 <https://sourceforge.net/projects/andyyan-gsi/files/lineage-21-pre-qpr2-td/>
 
 If SourceForge crawls (one mirror served 264 bytes/s during testing), force a mirror by adding `?use_mirror=cfhcable` or `?use_mirror=gigenet` to the download URL.
 
-Don't use `vndklite`, `a64`, EROFS builds, or GSIs that require Android 11+ vendors.
+Take the **`vndklite`** variant: it's the only one with a writable `/system`, which the front-camera fix needs (the plain `bvN` boots fine but its ext4 uses `shared_blocks` and can't be written). It still ships the VNDK 29 APEX this vendor needs; audio, camera, radio, GNSS, Wi-Fi and Bluetooth were checked on it. Don't use `a64`, EROFS builds, or GSIs that require Android 11+ vendors.
 
 Decompress it:
 
 ```bash
-gunzip lineage-21.0-*-arm64_bvN.img.gz
+gunzip lineage-21.0-*-arm64_bvN-vndklite.img.gz
 ```
 
 ## 3. Flash
 
 ```bash
-scripts/flash-gsi.sh path/to/lineage-21.0-...-arm64_bvN.img
+scripts/flash-gsi.sh path/to/lineage-21.0-...-arm64_bvN-vndklite.img
 ```
 
 When the phone shows the unlock warning, press **Volume Up** to confirm.

@@ -54,9 +54,16 @@ On a **fresh install** TrebleApp hasn't created its preferences file yet, so the
 
 The selfie camera sits inside the panel, ~7.2 mm (~71 px) from the top, and hides whatever is drawn behind it. The GSI doesn't know it's there, so the status bar is too short and apps draw under the lens.
 
-`post-install.sh` and the installer declare it as a display cutout with three fabricated overlays on `android` (`cmd overlay fabricate`, needs `adb root`): a **60×72 px** rounded notch, centred (in the cutout path `x=0` is the screen centre). The status bar grows to 72 px with the clock and icons on either side, apps start below it, and the notch is filled black. The size was tuned on the device a few pixels at a time. Fabricated overlays live in `/data`: they survive reboots but not a factory reset.
+The fix is a tiny static overlay ([`overlay/`](https://github.com/oauramos/s26mini-lineageos/tree/main/overlay) in the repo) that declares a **60×72 px** rounded notch, centred (in the cutout path `x=0` is the screen centre). The status bar grows to 72 px with the clock and icons on either side, apps start below it, and the notch is filled black. The size was tuned on the device a few pixels at a time.
 
-Undo: `adb shell cmd overlay disable com.android.shell:FrontCameraCutout` (same for `FrontCameraCutoutRect` and `FrontCameraCutoutFill`), then `adb shell pkill -f com.android.systemui`.
+`post-install.sh` and the installer copy it to `/system/product/overlay/` and reboot. What it took to get there:
+
+- **Runtime overlays don't last.** `cmd overlay fabricate` works instantly, but these GSIs drop fabricated overlays on every reboot.
+- **Only the `vndklite` images have a writable `/system`.** The plain `bvN`/`bgN-signed` ext4 uses `shared_blocks` (ro_compat `0x4000`), which the kernel mounts read-only, and `adb remount` only gets a temporary overlay here.
+- **ext4's runtime reserve.** The image has ~1–2 MB free, less than `/sys/fs/ext4/dm-0/reserved_clusters` (4096 clusters = 16 MB), so writes fail with `ENOSPC`. The scripts set it to 0 for the copy and put it back.
+- `/vendor/overlay` would survive reinstalls, but the stock vendor is full (109 MB of it is a preinstalled TikTok that LineageOS never loads).
+
+Undo: `adb root`, `adb shell "mount -o rw,remount / && rm /system/product/overlay/S26miniCutout.apk"`, reboot.
 
 ## Known issue: phone-initiated Bluetooth audio connections
 
@@ -80,7 +87,7 @@ It's the loudspeaker. An A/B test switching mixer paths (`Speaker_Amp_Switch` vs
 
 ## Not an issue: Google Maps and Google apps fail
 
-Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid), Aurora Store, or the `bgN` (GApps) image. See [Editions and Apps → Google Play](Editions-and-Apps#google-play-optional).
+Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid), Aurora Store, or the `bgN-vndklite-signed` (GApps) image. See [Editions and Apps → Google Play](Editions-and-Apps#google-play-optional).
 
 ## Other tweaks
 
@@ -94,7 +101,8 @@ Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid
 
 | GSI | Android | Patch | Result |
 |---|---|---|---|
-| **LineageOS 21 td `20260918`** (AndyYan, `arm64_bvN`) | 14 | 2026-09-01 | ✅ recommended |
-| LineageOS 21 td `20260918` (AndyYan, `arm64_bgN-signed`, GApps) | 14 | 2026-09-01 | ✅ userdebug (`adb root` works), 3.2 GB fits `super`, fixes apply unchanged |
+| **LineageOS 21 td `20260918`** (AndyYan, `arm64_bvN-vndklite`) | 14 | 2026-09-01 | ✅ recommended, writable `/system`; used by the installer |
+| LineageOS 21 td `20260918` (AndyYan, `arm64_bgN-vndklite-signed`, GApps) | 14 | 2026-09-01 | ✅ with Google Play; userdebug, ADB on at first boot |
+| LineageOS 21 td `20260918` (AndyYan, `arm64_bvN` / `arm64_bgN-signed`) | 14 | 2026-09-01 | ✅ boots, but read-only `/system`: no camera fix |
 | TrebleDroid `ci-20240226` (`arm64-ab` vanilla) | 14 | 2024-02-05 | ✅ boots; heavy first minutes, one spontaneous reboot seen |
 | TrebleDroid `ci-20230905` | 13 | 2023 | untested fallback |

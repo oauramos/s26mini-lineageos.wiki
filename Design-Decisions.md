@@ -33,6 +33,7 @@ The phone has an **Android 10 vendor and a 4.14 kernel**. The "td" (TrebleDroid-
 - `b`: A/B-style system-as-root image, the correct format for Android-10-launched dynamic-partition devices, even though this phone has no A/B slots.
 - `v`: vanilla, no Google apps. Less RAM used, less telemetry, and no Google account tied to a semi-trusted phone. The `bgN` variant exists for people who need Google apps.
 - `N`: no built-in superuser. Root over ADB still works because these are `userdebug` builds.
+- `vndklite`: plain ext4 instead of deduplicated `shared_blocks`, so `/system` can be written once to add the front-camera overlay. Despite the name it still ships the VNDK 29 APEX this vendor needs.
 
 ## 5. Unlock with fastboot, not mtkclient
 

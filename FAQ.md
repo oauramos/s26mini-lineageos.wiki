@@ -22,7 +22,7 @@ Newer GSIs either don't support Android 10 vendors / kernel 4.14 or are stale bu
 
 ### Can I have Google apps (Play Store, Maps, WhatsApp backups...)?
 
-Use the `bgN` variant of the same LineageOS GSI instead of `bvN`. Not tested here. Given [[Security Model]], a main Google account on this phone isn't recommended.
+Pick **With Google Play** in the installer (it flashes the `bgN-vndklite-signed` image), or install Aurora Store for Play Store apps without a Google account. See [Editions and Apps → Google Play](Editions-and-Apps#google-play-optional). Given [[Security Model]], a main Google account on this phone isn't recommended.
 
 ### Will I get updates?
 
