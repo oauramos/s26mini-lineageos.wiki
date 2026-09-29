@@ -2,6 +2,37 @@
 
 > ⚠️ **This erases everything on the phone** and unlocks the bootloader. It's only tested on board `d39g_4m_bml_s26ultra_mini_pt`. You do this at your own risk.
 
+There are two ways: the **installer** (one program, recommended) and the **manual way** with the shell scripts (to see and control each step).
+
+## The easy way: the installer
+
+A single program for macOS, Windows and Linux. It needs nothing installed: it downloads `adb`/`fastboot` from Google itself.
+
+| System | Download | Status |
+|---|---|---|
+| macOS (Intel + Apple Silicon) | [s26mini-installer-macos.zip](https://github.com/oauramos/s26mini-lineageos/releases/latest/download/s26mini-installer-macos.zip) | tested end to end |
+| Windows | [s26mini-installer-windows.exe](https://github.com/oauramos/s26mini-lineageos/releases/latest/download/s26mini-installer-windows.exe) | experimental |
+| Linux x86_64 / arm64 | [amd64](https://github.com/oauramos/s26mini-lineageos/releases/latest/download/s26mini-installer-linux-amd64.tar.gz) · [arm64](https://github.com/oauramos/s26mini-lineageos/releases/latest/download/s26mini-installer-linux-arm64.tar.gz) | experimental |
+
+**What you do:**
+
+1. On the phone: Settings → About phone → tap **Build number** 7×, then Developer options → **OEM unlocking** and **USB debugging** on.
+2. Plug it in with a **USB-A → USB-C** cable and run the installer.
+3. Answer: language, version (**without Google** or **with Google Play**), app bundle, Aurora Store.
+4. Tap **Allow** on the phone's USB debugging prompt, type `APAGAR`/`ERASE` to confirm, and press **Volume Up** if the bootloader is still locked.
+
+**What it does by itself:** downloads the LineageOS image, the tools and the apps, checks every file against a pinned SHA-256 (the images also match SourceForge's MD5s), checks the board, unlocks, disables AVB, flashes, waits for the first boot (the `userdebug` GSIs start with ADB on, so you don't touch the phone again), applies the device fixes (Bluetooth, front-camera cutout), **backs up** the preloader and `nvram`/`nvdata`/`nvcfg`/`proinfo` to `~/S26mini-backup-<serial>`, installs the chosen apps and turns USB debugging off. About 15 minutes plus downloads (~1.2–1.4 GB).
+
+**Opening it:**
+
+- **macOS:** unzip, then right-click `S26mini-Installer` → **Open** → **Open** (or System Settings → Privacy & Security → **Open Anyway**). The binary isn't notarized yet.
+- **Windows:** SmartScreen → **More info** → **Run anyway**. If the phone isn't seen in fastboot mode, Windows is missing a USB driver: install [Google's USB driver](https://developer.android.com/studio/run/win-usb) and point the "Android" device to it in Device Manager.
+- **Linux:** `tar xzf s26mini-installer-linux-*.tar.gz && ./s26mini-installer`. If the phone shows as "no permissions", install udev rules (`sudo apt install android-sdk-platform-tools-common` on Debian/Ubuntu, `android-udev` on Arch) and replug.
+
+**Advanced options:** `-lang pt|en`, `-image <file.img>` (flash your own GSI), `-skip-flash` (only fixes, backup and apps on a phone already running LineageOS), `-keep-adb` (leave USB debugging on).
+
+## The manual way (scripts)
+
 ## 0. Before you start
 
 **Check the board.** Enable USB debugging (step 1 below) and run:

@@ -11,7 +11,9 @@ This project replaces the whole system with **LineageOS 21** (Android 14, curren
 | If you want to... | Read |
 |---|---|
 | Know what's wrong with the stock phone | [[Stock Firmware Analysis]] |
-| Install LineageOS | [[Installation Guide]] |
+| Install LineageOS the easy way (one program, Mac/Windows/Linux) | [Installation Guide → installer](Installation-Guide#the-easy-way-the-installer) |
+| Install it by hand with the scripts | [Installation Guide → manual](Installation-Guide#the-manual-way-scripts) |
+| Choose with or without Google Play | [Editions and Apps → Google Play](Editions-and-Apps#google-play-optional) |
 | Choose between the Full and Termux editions | [[Editions and Apps]] |
 | Check what works | [[Device Fixes and Known Issues]] |
 | Know what's really inside the phone | [[Hardware]] |
@@ -37,6 +39,6 @@ This project replaces the whole system with **LineageOS 21** (Android 14, curren
 
 O "S26 ULTRA Mini" vendido barato no Brasil é um **clone** com placa MediaTek MT6739. O sistema de fábrica já vem, **com a caixa lacrada**, com um **carregador de código escondido** no núcleo do Android (capaz de injetar código em todos os apps, inclusive de banco), **ferramentas de troca de IMEI** e **patch de segurança falso**.
 
-Este projeto troca o sistema inteiro pelo **LineageOS 21** (Android 14, patch de setembro/2026) e oferece duas versões: a **Completa** e a **Termux**, enxuta pra usar o celular como terminal SSH. O passo a passo em português está no [README.pt-BR](https://github.com/oauramos/s26mini-lineageos/blob/main/README.pt-BR.md). A Wiki é em inglês.
+Este projeto troca o sistema inteiro pelo **LineageOS 21** (Android 14, patch de setembro/2026) com um **instalador de um arquivo só** (Mac, Windows e Linux): você ativa a depuração USB, conecta o celular e responde três perguntas, **com ou sem Google Play**. O passo a passo em português está no [README.pt-BR](https://github.com/oauramos/s26mini-lineageos/blob/main/README.pt-BR.md). A Wiki é em inglês.
 
 > ⚠️ Instalar apaga o celular e desbloqueia o bootloader. **Trocar IMEI é crime no Brasil**, e este projeto não apoia isso.

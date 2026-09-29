@@ -48,6 +48,16 @@ adb shell setprop persist.sys.bt.unsupported.commands 182
 
 `scripts/post-install.sh` sets both the property and TrebleApp's preference (`key_misc_bluetooth=mediatek` in `/data/data/me.phh.treble.app/shared_prefs/me.phh.treble.app_preferences.xml`). You can also do it by hand in **Phh Treble Settings → Misc → Bluetooth workarounds → Mediatek**. Verified over three consecutive reboots with zero crashes.
 
+On a **fresh install** TrebleApp hasn't created its preferences file yet, so the scripts and the installer create it (owned by `system`, mode 660, SELinux label restored with `restorecon`). Verified: after a reboot the property is still `182` and Bluetooth has zero crashes.
+
+## Fix: front camera covers the top of the screen
+
+The selfie camera sits inside the panel, ~7.2 mm (~71 px) from the top, and hides whatever is drawn behind it. The GSI doesn't know it's there, so the status bar is too short and apps draw under the lens.
+
+`post-install.sh` and the installer declare it as a display cutout with three fabricated overlays on `android` (`cmd overlay fabricate`, needs `adb root`): a **60×72 px** rounded notch, centred (in the cutout path `x=0` is the screen centre). The status bar grows to 72 px with the clock and icons on either side, apps start below it, and the notch is filled black. The size was tuned on the device a few pixels at a time. Fabricated overlays live in `/data`: they survive reboots but not a factory reset.
+
+Undo: `adb shell cmd overlay disable com.android.shell:FrontCameraCutout` (same for `FrontCameraCutoutRect` and `FrontCameraCutoutFill`), then `adb shell pkill -f com.android.systemui`.
+
 ## Known issue: phone-initiated Bluetooth audio connections
 
 **Symptom.** Pairing works, but the phone-started connection (the first one after pairing, or tapping "Connect") sits in "Connecting" and times out after 30 s. The accessory may stay in pairing mode.
@@ -70,7 +80,7 @@ It's the loudspeaker. An A/B test switching mixer paths (`Speaker_Amp_Switch` vs
 
 ## Not an issue: Google Maps and Google apps fail
 
-Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid), or flash the `bgN` (GApps) variant.
+Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid), Aurora Store, or the `bgN` (GApps) image. See [Editions and Apps → Google Play](Editions-and-Apps#google-play-optional).
 
 ## Other tweaks
 
@@ -85,5 +95,6 @@ Vanilla builds have no Google Play Services. Use Organic Maps or OsmAnd (F-Droid
 | GSI | Android | Patch | Result |
 |---|---|---|---|
 | **LineageOS 21 td `20260918`** (AndyYan, `arm64_bvN`) | 14 | 2026-09-01 | ✅ recommended |
+| LineageOS 21 td `20260918` (AndyYan, `arm64_bgN-signed`, GApps) | 14 | 2026-09-01 | ✅ userdebug (`adb root` works), 3.2 GB fits `super`, fixes apply unchanged |
 | TrebleDroid `ci-20240226` (`arm64-ab` vanilla) | 14 | 2024-02-05 | ✅ boots; heavy first minutes, one spontaneous reboot seen |
 | TrebleDroid `ci-20230905` | 13 | 2023 | untested fallback |

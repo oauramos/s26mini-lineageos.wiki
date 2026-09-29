@@ -1,5 +1,26 @@
 # Editions and Apps
 
+The **installer** asks two things: the image (**without Google** or **with Google Play**) and whether to add the **app bundle** (and, without Google, **Aurora Store**). It never disables apps. The two *editions* below belong to the manual scripts.
+
+## Google Play (optional)
+
+The recommended image has no Google services. If you need apps from the Play Store, there are two ways:
+
+| | **Aurora Store** | **Google image (`bgN`)** |
+|---|---|---|
+| How | installer option, or `--aurora` on `install-apps.sh` / `profile-termux.sh` | installer option, or flash `...-arm64_bgN-signed.img` instead of `bvN` (wipes the phone) |
+| What you get | anonymous Play Store client from F-Droid, APK pinned by SHA-256 | the real Play Store and Play Services |
+| Google account | not needed | needed |
+| Apps that rely on Play Services (push notifications, Google sign-in, Maps) | limited | work |
+| Banking, streaming DRM (Play Integrity) | no | no, this GSI isn't certified |
+| RAM | unchanged | Play Services stays resident; ~1.4 GB available after setup (tested) |
+
+Aurora covers most "I need app X that isn't on F-Droid" cases. Pick the Google image only if you need Play Services. microG isn't an option: these builds have no signature spoofing.
+
+With the Google image, Google blocks the Play Store on uncertified devices until you register the phone. The installer prints the GSF ID at the end; by hand: `adb root`, then `adb shell "sqlite3 /data/data/com.google.android.gsf/databases/gservices.db \"select value from main where name='android_id';\""`. Register it at <https://www.google.com/android/uncertified>, wait a few minutes and clear the Play Store's data. See [[Security Model]]: use a secondary Google account, not your main one.
+
+## Editions (manual scripts)
+
 After the first boot you pick one of two editions. Both need `scripts/post-install.sh` first (the Bluetooth fix).
 
 | | **Full** | **Termux edition** |
